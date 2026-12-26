@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What decides an F1 race? · Lucas HD Rocha</title>
+<meta name="description" content="How much of a Formula 1 result is decided on the starting grid? An analysis in R of 402 races from 2000 to 2021.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Lucas HD Rocha</a>
+    <nav>
+      <a href="../index.html#projects" class="active">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#projects">Projects</a> / What decides an F1 race?</p>
+  <h1>What decides a Formula 1 race?</h1>
+  <div class="meta">
+    <span><b>Type:</b> Individual course project, own topic</span>
+    <span><b>Period:</b> 2000–2021 seasons</span>
+    <span><b>Tools:</b> R (rpart, pROC)</span>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/lucashdrocha/f1-race-outcome-r">View on GitHub</a>
+    <a class="btn" href="https://github.com/lucashdrocha/f1-race-outcome-r/blob/main/docs/relatorio_original.pdf">Report (PDF, Portuguese)</a>
+  </div>
+
+  <div class="figure"><img src="../assets/img/f1r_01_grid_position.png" alt="Wins and podiums by grid position, and average finishing position"></div>
+  <p class="caption">Left: share of starts ending in a win or podium. Right: average finish of classified drivers.</p>
+
+  <div class="prose">
+    <h2>Short answer</h2>
+    <p><strong>A large part is decided on the grid.</strong> Pole position wins 50.5% of races and reaches the podium 78.4% of the time. Grid position alone explains about 56% of the variation in finishing position among classified drivers.</p>
+
+    <div class="stats">
+      <div class="stat"><b>402</b><span>races analysed</span></div>
+      <div class="stat"><b>50.5%</b><span>win rate from pole</span></div>
+      <div class="stat"><b>2.2%</b><span>win rate from 5th</span></div>
+      <div class="stat"><b>0.872</b><span>AUC of the podium model on later seasons</span></div>
+    </div>
+
+    <h2>Questions</h2>
+    <ul>
+      <li>How much is each grid position worth?</li>
+      <li>Did reliability improve over the years?</li>
+      <li>Where will a driver finish?</li>
+      <li>Who reaches the podium?</li>
+    </ul>
+
+    <h2>Data and method</h2>
+    <p>The data comes from the Ergast database: five related tables with 8,540 results after filtering. I used linear regression for finishing position and a decision tree for podiums.</p>
+    <div class="pipeline">Ergast tables → Cleaning in R → Exploration → Models → Test on later seasons</div>
+    <p>The stricter test trains the models on 2001–2016 and predicts 2017–2021, seasons they never saw.</p>
+
+    <h2>Key findings</h2>
+    <ul>
+      <li>The value of a grid position drops fast: from 50.5% wins on pole to 25.2% in 2nd and 10.4% in 3rd.</li>
+      <li>Unclassified drivers fell from 38.3% in 2000 to 15.6% in 2020.</li>
+      <li>On later seasons, the finishing position model reaches an R² of 0.618, with an average error of 2.35 places.</li>
+      <li>The podium model finds 50% to 81% of podiums, depending on how many false alarms are acceptable.</li>
+    </ul>
+  </div>
+
+  <div class="figure"><img src="../assets/img/f1r_02_unclassified.png" alt="Line chart of unclassified drivers by season, falling over time"></div>
+  <p class="caption">Share of unclassified drivers by season. 2021 is incomplete.</p>
+
+  <div class="prose">
+    <h2>Limitations</h2>
+    <p>Strategy, weather and safety cars are not in the data. The results show associations, not causes: a fast car helps both in qualifying and in the race.</p>
+
+    <h2>About this version</h2>
+    <p>This was my individual final project for the R module at CESAE Digital. The test on later seasons was added afterwards, with AI assistance.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="../index.html#projects">← All projects</a></span>
+    <span><a href="mailto:lucas.hd.rocha@gmail.com">lucas.hd.rocha@gmail.com</a> · <a href="https://www.linkedin.com/in/lucashdrocha/">LinkedIn</a> · <a href="https://github.com/lucashdrocha">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
