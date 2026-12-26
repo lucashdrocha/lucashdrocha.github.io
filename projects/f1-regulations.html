@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 regulation changes · Lucas HD Rocha</title>
+<meta name="description" content="Do major Formula 1 regulation changes make the sport more competitive? An analysis of 526 races from 2000 to 2026.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Lucas HD Rocha</a>
+    <nav>
+      <a href="../index.html#projects" class="active">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#projects">Projects</a> / F1 regulation changes</p>
+  <h1>Do F1 regulation changes make the sport more competitive?</h1>
+  <div class="meta">
+    <span><b>Type:</b> Personal project</span>
+    <span><b>Period:</b> 2000–2026 seasons</span>
+    <span><b>Tools:</b> Python (requests, pandas), Jupyter, Power BI</span>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/lucashdrocha/f1-regulations-analysis">View on GitHub</a>
+    <a class="btn" href="https://github.com/lucashdrocha/f1-regulations-analysis/blob/master/dashboard/f1_regulations_dashboard.pdf">Dashboard (PDF)</a>
+  </div>
+
+  <div class="figure"><img src="../assets/img/f1_01_overview.png" alt="Overview page: dominance by season and competitive balance by era"></div>
+  <p class="caption">Dashboard page 1: dominance by season and competitive balance by regulation era.</p>
+
+  <div class="prose">
+    <h2>Short answer</h2>
+    <p><strong>Not consistently.</strong> Rule changes often reshuffle who leads, but they don't reliably balance the championship. The team with the most wins changed in 3 of 5 regulation-change seasons (60%), against 5 of 21 other seasons (24%).</p>
+
+    <div class="stats">
+      <div class="stat"><b>526</b><span>races analysed</span></div>
+      <div class="stat"><b>27</b><span>seasons, 2000–2026</span></div>
+      <div class="stat"><b>5</b><span>regulation changes</span></div>
+      <div class="stat"><b>3 / 5</b><span>changes with a new front-runner</span></div>
+    </div>
+
+    <h2>Questions</h2>
+    <ul>
+      <li>Did the 2009, 2014, 2017, 2022 and 2026 changes change competitive balance?</li>
+      <li>How long does it take for a dominant team to emerge?</li>
+      <li>Are engine changes more dominance-prone than aerodynamic ones?</li>
+      <li>Did 2026 repeat 2014?</li>
+    </ul>
+
+    <h2>Data and method</h2>
+    <p>Race results come from the Jolpica-F1 API, the successor to Ergast. I extracted them with Python, built the metrics in Jupyter notebooks and designed the dashboard in Power BI.</p>
+    <div class="pipeline">Jolpica-F1 API → Python extraction → Jupyter (metrics &amp; analysis) → Power BI</div>
+    <p>Metrics: a dominance index, Shannon entropy, points concentration and the gap between champion and runner-up.</p>
+
+    <h2>Key findings</h2>
+    <ul>
+      <li>Balance fell after 2014 and 2022, rose after 2017, and barely moved in 2009 and 2026.</li>
+      <li>Only 2014 (Mercedes) and 2022 (Red Bull) produced a dominant team in the first season.</li>
+      <li>Engine changes looked more dominance-prone, but the evidence is thin.</li>
+      <li>2026 did not repeat 2014.</li>
+    </ul>
+  </div>
+
+  <div class="figure"><img src="../assets/img/f1_02_regulation_changes.png" alt="Regulation changes page of the dashboard"></div>
+  <p class="caption">Dashboard page 2: before and after each regulation change.</p>
+  <div class="figure"><img src="../assets/img/f1_03_engine_vs_aero.png" alt="Engine vs aero page of the dashboard"></div>
+  <p class="caption">Dashboard page 3: engine changes vs aerodynamic changes.</p>
+
+  <div class="prose">
+    <h2>Limitations</h2>
+    <p>There are only five regulation changes, so these are patterns, not statistical proof. 2026 has a single season, and dominance is measured by wins only.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="../index.html#projects">← All projects</a></span>
+    <span><a href="https://www.linkedin.com/in/lucashdrocha/">LinkedIn</a> · <a href="https://github.com/lucashdrocha">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student satisfaction @ CESAE Digital · Lucas HD Rocha</title>
+<meta name="description" content="Final team project of the CESAE Digital Data Analyst course: satisfaction surveys, sentiment analysis in Python and a Power BI dashboard.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Lucas HD Rocha</a>
+    <nav>
+      <a href="../index.html#projects" class="active">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#projects">Projects</a> / Student satisfaction</p>
+  <h1>Student satisfaction @ CESAE Digital</h1>
+  <div class="meta">
+    <span><b>Type:</b> Final project, Data Analyst course (team of 3)</span>
+    <span><b>Year:</b> 2026</span>
+    <span><b>Tools:</b> Excel, Python, DAX, Power BI</span>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/lucashdrocha/satisfacao-formandos-cesae">View on GitHub</a>
+  </div>
+
+  <div class="figure"><img src="../assets/img/cesae_01_visao_geral.png" alt="Dashboard page 1: overview and participation"></div>
+  <p class="caption">Dashboard page 1: overview and participation.</p>
+
+  <div class="prose">
+    <p class="note"><strong>Synthetic data.</strong> The team created every record for this project. The results don't represent real CESAE Digital students, trainers or courses.</p>
+
+    <h2>The challenge</h2>
+    <p>The client, CESAE Digital, asked us to consolidate satisfaction surveys about trainers, modules and logistics, and to cross them with academic results (final grade and attendance). They also wanted the open-ended comments classified by sentiment and an interactive dashboard to support teaching decisions.</p>
+    <p><strong>Central question:</strong> how can ratings and comments show what to improve in the training?</p>
+
+    <div class="stats">
+      <div class="stat"><b>3,420</b><span>eligible surveys (2,572 answered)</span></div>
+      <div class="stat"><b>5,019</b><span>written comments</span></div>
+      <div class="stat"><b>480</b><span>enrolments, 8 courses, 24 classes</span></div>
+      <div class="stat"><b>6</b><span>dashboard pages</span></div>
+    </div>
+
+    <h2>How we worked</h2>
+    <div class="pipeline">Excel (exploration &amp; checks) → Python (sentiment analysis) → DAX (KPIs) → Power BI (dashboard)</div>
+    <p>The Python script removes personal columns and splits each survey into one row per dimension (trainer, module, logistics). It then classifies each comment with the multilingual BERT model <code>nlptown/bert-base-multilingual-uncased-sentiment</code>: 1–2 stars count as negative, 3 as neutral and 4–5 as positive. A cache avoids re-classifying texts the script has already seen, and the output is a CSV ready for Power BI.</p>
+
+    <h2>Key results</h2>
+    <ul>
+      <li>Average satisfaction of <strong>3.50 / 5</strong>, with a <strong>75.2%</strong> response rate.</li>
+      <li>Trainers had the highest average (<strong>3.59</strong>) and logistics the lowest (<strong>3.43</strong>).</li>
+      <li><strong>15.4%</strong> of ratings were 1 or 2.</li>
+      <li>The model classified <strong>52.7%</strong> of comments as positive.</li>
+      <li>Correlations between satisfaction, final grade and attendance were close to zero.</li>
+      <li>Deep dive: in the Digital Marketing track, logistics dropped to <strong>2.86 / 5</strong>. Negative comments there mention access, computers and the learning platform.</li>
+    </ul>
+    <p>Sentiment is a model prediction that was not validated by human labelling, so read it as an indication.</p>
+  </div>
+
+  <div class="figure"><img src="../assets/img/cesae_06_comentarios_sentimento.png" alt="Dashboard page 6: comments and sentiment"></div>
+  <p class="caption">Dashboard page 6: comments and sentiment, the page I built.</p>
+  <div class="figure"><img src="../assets/img/cesae_04_resultados_relacoes.png" alt="Dashboard page 4: academic results and satisfaction"></div>
+  <p class="caption">Dashboard page 4: satisfaction vs final grade and attendance.</p>
+
+  <div class="prose">
+
+    <h2>My contribution</h2>
+    <ul>
+      <li>Wrote the Python sentiment analysis, which answers three questions: how many students comment, sentiment by dimension, and average rating by sentiment.</li>
+      <li>Built the <strong>Comments &amp; sentiment</strong> page of the dashboard.</li>
+      <li>Presented the Python work and ran the live dashboard demo in the final presentation.</li>
+    </ul>
+
+    <h2>Team</h2>
+    <p>Diogo Gomes (team leader), Kelly Pitella and Lucas Rocha, supported by Bruno Santos (CESAE Digital).</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="../index.html#projects">← All projects</a></span>
+    <span><a href="https://www.linkedin.com/in/lucashdrocha/">LinkedIn</a> · <a href="https://github.com/lucashdrocha">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
