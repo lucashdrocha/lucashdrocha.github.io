@@ -53,12 +53,15 @@
       <li>How long does it take for a dominant team to emerge?</li>
       <li>Are engine changes more dominance-prone than aerodynamic ones?</li>
       <li>Did 2026 repeat 2014?</li>
+      <li>Do new rules reshuffle the whole grid, or only the front?</li>
+      <li>Is experience worth more when the rules are new?</li>
     </ul>
 
     <h2>Data and method</h2>
     <p>Race results come from the Jolpica-F1 API, the successor to Ergast. I extracted them with Python, built the metrics in Jupyter notebooks and designed the dashboard in Power BI.</p>
     <div class="pipeline">Jolpica-F1 API → Python extraction → Jupyter (metrics &amp; analysis) → Power BI</div>
     <p>Metrics: a dominance index, Shannon entropy, points concentration and the gap between champion and runner-up.</p>
+    <p>For teams, I compared each position with the year before, by points won on track, and treated renamed teams as the same team (Honda → Brawn → Mercedes). For drivers, I compared teammates at least 40 races apart in experience, from 2009 on, only in races both finished.</p>
 
     <h2>Key findings</h2>
     <ul>
@@ -66,6 +69,8 @@
       <li>Only 2014 (Mercedes) and 2022 (Red Bull) produced a dominant team in the first season.</li>
       <li>Engine changes looked more dominance-prone, but the evidence is thin.</li>
       <li>2026 did not repeat 2014.</li>
+      <li>Only 2009 really shuffled the grid. Teams moved 1.8 places on average in rule-change seasons, against 1.3 in the others, but without 2009 the 1.8 drops to 1.5. 2026 came second, with 2.0.</li>
+      <li>Experience was not worth more with new rules. The more experienced teammate finished ahead in 52% of races, against 53% in other seasons.</li>
     </ul>
   </div>
 
@@ -73,6 +78,10 @@
   <p class="caption">Dashboard page 2: before and after each regulation change.</p>
   <div class="figure"><img src="../assets/img/f1_03_engine_vs_aero.png" alt="Engine vs aero page of the dashboard"></div>
   <p class="caption">Dashboard page 3: engine changes vs aerodynamic changes.</p>
+  <div class="figure"><img src="../assets/img/f1_04_team_reshuffle.png" alt="Team reshuffle page: average places moved per season and team positions in 2025 and 2026"></div>
+  <p class="caption">Dashboard page 4: how much each season moved the grid, and who climbed or dropped in 2026.</p>
+  <div class="figure"><img src="../assets/img/f1_05_experience_vs_youth.png" alt="Experience vs youth page: how often the more experienced teammate finished ahead"></div>
+  <p class="caption">Dashboard page 5: experienced drivers against their less experienced teammates.</p>
 
   <div class="prose">
     <h2>Limitations</h2>
